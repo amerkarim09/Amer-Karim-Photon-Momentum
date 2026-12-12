@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-photon-momentum",
+  "version": "1.0.0",
+  "description": "The momentum a photon carries and the pressure light puts on a surface, absorbed or reflected - an Arabic physics study tool by Amer Karim",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "photon", "momentum", "radiation pressure", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
