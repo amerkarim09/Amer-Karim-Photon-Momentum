@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · كمية حركة الفوتون وضغط الإشعاع</title>
+<meta name="description" content="كمية حركة الفوتون من طوله الموجي، والقوة والضغط اللي بيأثر بيهم الضوء على سطح، سواء امتصه السطح أو عكسه.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:860px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:640px; color:var(--dim); font-size:14.5px; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number], select {
+    font-family:inherit; font-size:15px; color:var(--ink); background:rgba(255,255,255,.8);
+    border:1px solid var(--line); border-radius:14px; padding:10px 13px; width:145px;
+  }
+  input[type=number]:focus, select:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .field { display:flex; align-items:center; gap:8px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:640px) { .out { grid-template-columns:1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13.5px; }
+  th, td { border-bottom:1px solid rgba(196,160,205,.22); padding:8px 6px; text-align:right; }
+  th { color:var(--dim); font-weight:600; font-size:12.5px; }
+  td.num { direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, monospace; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number], select { width:118px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· كمية حركة الفوتون</span></h1>
+  <p class="sub">الفوتون ملهوش كتلة سكون، لكن ليه كمية حركة. الصفحة بتحسبها من الطول الموجي، وبعدين الضغط اللي الضوء بيأثر بيه على سطح امتصه أو عكسه.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. الفوتون</h2>
+    <p class="hint">كمية الحركة <span class="ltr">p = h / λ</span>، والطاقة <span class="ltr">E = hc / λ</span>، والتردد <span class="ltr">f = c / λ</span>.</p>
+    <div class="row">
+      <span class="field"><label for="lam">الطول الموجي (nm)</label><input type="number" id="lam" value="500" min="0.01" step="10"></span>
+    </div>
+    <div class="out">
+      <div class="cell"><div class="k">الطاقة</div><div class="v" id="eOut">-</div></div>
+      <div class="cell"><div class="k">كمية الحركة</div><div class="v" id="pOut">-</div></div>
+      <div class="cell"><div class="k">التردد</div><div class="v" id="fOut">-</div></div>
+    </div>
+    <div class="msg" id="note"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. ضغط الإشعاع</h2>
+    <p class="hint">لو السطح امتص الضوء فالضغط <span class="ltr">P = I / c</span>، ولو عكسه بالكامل فالضغط <span class="ltr">P = 2I / c</span> لأن كمية الحركة بتتغير مرتين.</p>
+    <div class="row">
+      <span class="field"><label for="int">شدة الضوء (W/m²)</label><input type="number" id="int" value="1000" min="0.0001" step="100"></span>
+      <span class="field"><label for="area">المساحة (m²)</label><input type="number" id="area" value="1" min="0.0001" step="0.5"></span>
+      <span class="field"><label for="kind">السطح</label><select id="kind"><option value="absorb">بيمتص الضوء</option><option value="reflect">بيعكسه</option></select></span>
+    </div>
+    <div class="out">
+      <div class="cell"><div class="k">الضغط</div><div class="v" id="prOut">-</div></div>
+      <div class="cell"><div class="k">القوة على السطح</div><div class="v" id="forceOut">-</div></div>
+    </div>
+    <div class="msg" id="note2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. مقارنة الألوان</h2>
+    <p class="hint">كل ما الطول الموجي يقصر، الطاقة وكمية الحركة يزيدوا. النسب في الجدول محسوبة بالنسبة للطول الموجي المكتوب فوق.</p>
+    <table>
+      <thead><tr><th>اللون</th><th>الطول الموجي (nm)</th><th>الطاقة (eV)</th><th>كمية الحركة (kg·m/s)</th><th>النسبة</th></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  var lam = document.getElementById('lam');
+  var eOut = document.getElementById('eOut');
+  var pOut = document.getElementById('pOut');
+  var fOut = document.getElementById('fOut');
+  var note = document.getElementById('note');
+  var inten = document.getElementById('int');
+  var area = document.getElementById('area');
+  var kind = document.getElementById('kind');
+  var prOut = document.getElementById('prOut');
+  var forceOut = document.getElementById('forceOut');
+  var note2 = document.getElementById('note2');
+  var tableBody = document.getElementById('tableBody');
+
+  function fmt(value, digits) {
+    if (value === 0) return '0';
+    var abs = Math.abs(value);
+    if (abs >= 1e5 || abs < 1e-3) return value.toExponential(2);
+    var s = value.toPrecision(digits || 4);
+    if (s.indexOf('e') >= 0) s = String(Math.round(value));
+    if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s;
+  }
+
+  function showPhoton() {
+    try {
+      var a = PhotonMomentum.photonFromWavelength(Number(lam.value));
+      eOut.innerHTML = '<b>' + a.energyEv.toFixed(3) + '</b> eV = ' + fmt(a.energyJ, 3) + ' J';
+      pOut.innerHTML = '<b>' + fmt(a.momentum, 4) + '</b> kg·m/s';
+      fOut.innerHTML = '<b>' + fmt(a.frequencyHz, 3) + '</b> Hz';
+      note.textContent = 'الفوتون ده طاقته ' + a.energyEv.toFixed(3) + ' إلكترون فولت.';
+      note.className = 'msg good';
+      fillTable(Number(lam.value));
+    } catch (err) {
+      eOut.textContent = pOut.textContent = fOut.textContent = '-';
+      note.textContent = err.message;
+      note.className = 'msg bad';
+    }
+  }
+
+  function showPressure() {
+    try {
+      var reflected = kind.value === 'reflect';
+      var f = PhotonMomentum.force(Number(inten.value) * Number(area.value), Number(area.value), reflected);
+      prOut.innerHTML = '<b>' + fmt(f.pressurePa * 1e6, 4) + '</b> µPa';
+      forceOut.innerHTML = '<b>' + fmt(f.forceN, 4) + '</b> N';
+      note2.textContent = reflected
+        ? 'السطح بيعكس الضوء، فالضغط ضعف اللي بيحصل لو امتصه.'
+        : 'السطح بيمتص الضوء، فالضغط I/c.';
+      note2.className = 'msg good';
+    } catch (err) {
+      prOut.textContent = forceOut.textContent = '-';
+      note2.textContent = err.message;
+      note2.className = 'msg bad';
+    }
+  }
+
+  function fillTable(nm) {
+    tableBody.textContent = '';
+    PhotonMomentum.compare(nm).forEach(function (row) {
+      var tr = document.createElement('tr');
+      var a = document.createElement('td'); a.textContent = row.label;
+      var b = document.createElement('td'); b.className = 'num'; b.textContent = row.nm;
+      var c = document.createElement('td'); c.className = 'num'; c.textContent = row.energyEv.toFixed(3);
+      var d = document.createElement('td'); d.className = 'num'; d.textContent = fmt(row.momentum, 4);
+      var e = document.createElement('td'); e.className = 'num'; e.textContent = row.ratioToTarget.toFixed(3);
+      tr.appendChild(a); tr.appendChild(b); tr.appendChild(c); tr.appendChild(d); tr.appendChild(e);
+      tableBody.appendChild(tr);
+    });
+  }
+
+  lam.addEventListener('input', showPhoton);
+  inten.addEventListener('input', showPressure);
+  area.addEventListener('input', showPressure);
+  kind.addEventListener('change', showPressure);
+
+  showPhoton();
+  showPressure();
+})();
+</script>
+</body>
+</html>
